@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do App</title>
+   <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 20px;
+}
+
+.app {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px #0003;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin: 10px 0 25px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #667eea;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: white;
+    background: #667eea;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.task-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f3f4f8;
+    padding: 15px 10px;
+    margin: 22px 0;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.task-info b {
+    color: #667eea;
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f7f7fb;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+li input {
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+}
+
+.task-text {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.actions {
+    display: flex;
+    gap: 5px;
+}
+
+.actions button {
+    padding: 7px;
+    font-size: 12px;
+}
+
+.edit {
+    background: #f39c12;
+}
+
+.delete {
+    background: #e74c3c;
+}
+
+.clear {
+    width: 100%;
+    margin-top: 15px;
+    background: #e74c3c;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 400px) {
+    .app {
+        padding: 18px;
+    }
+
+    .task-info {
+        flex-wrap: wrap;
+    }
+}
+
+   </style>
+</head>
+<body>
+
+    <div class="app">
+        <h1>My To-Do App 📝</h1>
+        <p class="subtitle">Manage your daily tasks</p>
+
+        <div class="input-area">
+            <input type="text" id="taskInput"
+                   placeholder="Enter your task...">
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+        <div class="task-info">
+            <span>Total: <b id="total">0</b></span>
+            <span>Done: <b id="done">0</b></span>
+            <span>Pending: <b id="pending">0</b></span>
+        </div>
+
+        <ul id="taskList"></ul>
+
+        <button class="clear" onclick="clearAll()">
+            Clear All Tasks
+        </button>
+
+        
+    </div>
+
+    <script>
+
+let tasks = JSON.parse(localStorage.getItem("myTasks")) || [];
+
+function saveTasks() {
+    localStorage.setItem("myTasks", JSON.stringify(tasks));
+}
+
+function addTask() {
+    let input = document.getElementById("taskInput");
+    let text = input.value.trim();
+
+    if (text === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    tasks.push({
+        id: Date.now(),
+        text: text,
+        completed: false
+    });
+
+    input.value = "";
+    saveTasks();
+    showTasks();
+}
+
+function showTasks() {
+    let list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach(task => {
+        let li = document.createElement("li");
+
+        let checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+
+        checkbox.onchange = function() {
+            task.completed = checkbox.checked;
+            saveTasks();
+            showTasks();
+        };
+
+        let span = document.createElement("span");
+        span.textContent = task.text;
+        span.className = "task-text";
+
+        if (task.completed) {
+            span.classList.add("completed");
+        }
+
+        let actions = document.createElement("div");
+        actions.className = "actions";
+
+        let edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.className = "edit";
+
+        edit.onclick = function() {
+            let newText = prompt("Edit task:", task.text);
+
+            if (newText !== null && newText.trim() !== "") {
+                task.text = newText.trim();
+                saveTasks();
+                showTasks();
+            }
+        };
+
+        let del = document.createElement("button");
+        del.textContent = "Delete";
+        del.className = "delete";
+
+        del.onclick = function() {
+            tasks = tasks.filter(t => t.id !== task.id);
+            saveTasks();
+            showTasks();
+        };
+
+        actions.append(edit, del);
+        li.append(checkbox, span, actions);
+        list.appendChild(li);
+    });
+
+    document.getElementById("total").textContent = tasks.length;
+
+    document.getElementById("done").textContent =
+        tasks.filter(t => t.completed).length;
+
+    document.getElementById("pending").textContent =
+        tasks.filter(t => !t.completed).length;
+}
+
+function clearAll() {
+    if (confirm("Delete all tasks?")) {
+        tasks = [];
+        saveTasks();
+        showTasks();
+    }
+}
+
+document.getElementById("taskInput").addEventListener(
+    "keydown", function(event) {
+        if (event.key === "Enter") {
+            addTask();
+        }
+    }
+);
+
+showTasks();
+
+
+    </script>
+</body>
+</html>

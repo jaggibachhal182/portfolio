@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jagbir - Digital Calculator</title>
+   <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #090919, #25214a);
+    padding: 20px;
+}
+
+.calculator {
+    width: 350px;
+    max-width: 100%;
+    background: #151528;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.5);
+    border: 1px solid #38365a;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h2 {
+    color: white;
+    font-size: 23px;
+}
+
+.header p {
+    color: #a855f7;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.display {
+    background: #090914;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: right;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+#previous {
+    color: #aaa;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+#result {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    text-align: right;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 60px;
+    border: none;
+    border-radius: 12px;
+    background: #292940;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #41415e;
+    transform: scale(1.04);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.special {
+    background: #6533a1;
+}
+
+.operator {
+    background: #37346c;
+    color: #c7a3ff;
+}
+
+.equal {
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    font-weight: bold;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+footer {
+    color: #85859d;
+    text-align: center;
+    margin-top: 22px;
+    font-size: 11px;
+}
+
+@media(max-width: 380px) {
+    .calculator {
+        padding: 17px;
+    }
+
+    button {
+        height: 55px;
+    }
+}
+
+   </style>
+</head>
+<body>
+
+    <div class="calculator">
+
+        <div class="header">
+            <h2>Digital Calculator</h2>
+            <p>Designed by Jagbir Singh</p>
+        </div>
+
+        <div class="display">
+            <div id="previous"></div>
+            <input type="text" id="result" value="0" readonly>
+        </div>
+
+        <div class="buttons">
+            <button class="special" data-action="clear">AC</button>
+            <button class="special" data-action="delete">DEL</button>
+            <button class="operator" data-action="percent">%</button>
+            <button class="operator" data-action="operator" data-value="/">÷</button>
+
+            <button data-action="number" data-value="7">7</button>
+            <button data-action="number" data-value="8">8</button>
+            <button data-action="number" data-value="9">9</button>
+            <button class="operator" data-action="operator" data-value="*">×</button>
+
+            <button data-action="number" data-value="4">4</button>
+            <button data-action="number" data-value="5">5</button>
+            <button data-action="number" data-value="6">6</button>
+            <button class="operator" data-action="operator" data-value="-">−</button>
+
+            <button data-action="number" data-value="1">1</button>
+            <button data-action="number" data-value="2">2</button>
+            <button data-action="number" data-value="3">3</button>
+            <button class="operator" data-action="operator" data-value="+">+</button>
+
+            <button data-action="number" data-value="0" class="zero">0</button>
+            <button data-action="decimal">.</button>
+            <button class="equal" data-action="calculate">=</button>
+        </div>
+
+        <footer>
+            © 2026 Jagbir Singh
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
